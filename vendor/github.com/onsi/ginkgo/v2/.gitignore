@@ -1,7 +1,11 @@
 .DS_Store
-TODO.md
+TODO
 tmp/**/*
+integration/tmp_*/
 *.coverprofile
 .vscode
 .idea/
 *.log
+*.test
+/.release/
+/bin/
