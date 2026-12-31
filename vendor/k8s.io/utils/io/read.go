@@ -45,7 +45,7 @@ func consistentReadSync(filename string, attempts int, sync func(int)) ([]byte, 
 	if err != nil {
 		return nil, err
 	}
-	for i := 0; i < attempts; i++ {
+	for i := range attempts {
 		if sync != nil {
 			sync(i)
 		}
@@ -76,11 +76,11 @@ func (i InconsistentReadError) Error() string {
 
 var _ error = InconsistentReadError{}
 
+// IsInconsistentReadError returns true if err is, or wraps, an
+// InconsistentReadError.
 func IsInconsistentReadError(err error) bool {
-	if _, ok := err.(InconsistentReadError); ok {
-		return true
-	}
-	return false
+	_, ok := errors.AsType[InconsistentReadError](err)
+	return ok
 }
 
 // ReadAtMost reads up to `limit` bytes from `r`, and reports an error
